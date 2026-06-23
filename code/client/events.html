@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoneWolf - Events</title>
+
+  <link rel="stylesheet" href="style/reset.css" />
+  <link rel="stylesheet" href="style/main.css" />
+  <link rel="stylesheet" href="style/navbar.css" />
+  <link rel="stylesheet" href="style/modal.css" />
+  <link rel="stylesheet" href="style/toast.css" />
+  <link rel="stylesheet" href="style/event-card.css" />
+  <link rel="stylesheet" href="style/pages.css" />
+</head>
+<body>
+  <header id="navbar">
+    <nav class="navbar">
+      <a href="index.html" class="navbar__brand">LoneWolf</a>
+      <div class="navbar__links">
+        <a href="events.html" class="auth-only">Events</a>
+        <a href="profile.html" class="auth-only">Profile</a>
+        <a href="notifications.html" class="auth-only">Notifications</a>
+        <a href="admin.html" class="admin-only">Admin</a>
+        <a href="login.html" class="guest-only">Log In</a>
+        <a href="register.html" class="guest-only">Register</a>
+        <button id="logout-btn" class="auth-only">Log Out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="page-section">
+      <div class="page-section__header">
+        <h1>Discover Events</h1>
+        <!-- Only a logged-in user can host an event; navbar.js's auth-only
+             toggling hides this for guests the same way it hides Events/Profile links. -->
+        <button id="create-event-btn" class="auth-only">Create Event</button>
+      </div>
+
+      <div class="events-view-toggle">
+        <button id="view-map-btn" type="button" class="events-view-toggle__btn events-view-toggle__btn--active">
+          Map View
+        </button>
+        <button id="view-list-btn" type="button" class="events-view-toggle__btn">List View</button>
+      </div>
+
+      <div id="events-map" class="events-map"></div>
+      <div id="events-list" class="event-list is-hidden"></div>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <script type="module" src="js/components/navbar.js"></script>
+  <script type="module" src="js/pages/eventsPage.js"></script>
+</body>
+</html>
